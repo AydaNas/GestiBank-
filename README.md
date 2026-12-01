@@ -1,88 +1,89 @@
 # GestiBank
 
-Banking management web application built with an **Angular** frontend and a **Spring Boot** REST backend secured with **JWT**.
+![CI](https://github.com/AydaNas/GestiBank-/actions/workflows/ci.yml/badge.svg)
 
-## Features
+Banking management web application with an **Angular** front end and a **Spring Boot** REST API secured with **JWT**, packaged with **Docker** and built through a **CI pipeline** (Jenkins + GitHub Actions).
 
-- JWT authentication and role-based access (Spring Security)
-- Back office dashboard for administrators
-- Client dashboard
-- News (Actualités) management with full CRUD etc 
+## ✨ Features
 
-## Tech stack
+- JWT authentication and role-based access control (Spring Security)
+- Client area: registration, login, bank accounts
+- Back office for administrators
+- CRUD management of news, services, contact requests and bank information
 
-| Layer    | Technologies                                  |
-|----------|-----------------------------------------------|
-| Frontend | Angular, TypeScript, SCSS                     |
-| Backend  | Java, Spring Boot, Spring Security, Maven     |
-| Database | <MySQL / PostgreSQL / H2>                     |
-| DevOps   | Docker, Docker Compose, Jenkins (CI pipeline) |
+## 🛠️ Tech stack
 
-## Project structure
+| Layer    | Technologies |
+|----------|--------------|
+| Frontend | Angular 17, TypeScript |
+| Backend  | Java 17, Spring Boot 3, Spring Security, Spring Data JPA, Maven |
+| Database | MySQL |
+| DevOps   | Docker, Docker Compose, Jenkins, GitHub Actions |
 
+## 🏗️ Architecture
+
+```
+Angular SPA  ──HTTP + JWT──▶  Spring Boot REST API  ──JPA──▶  MySQL
+ (frontend/)                  (backend/)
+                              controller → service → repository → entity
+```
+
+```
 GestiBank/
-├── backend/    # Spring Boot REST API (Dockerfile, Jenkinsfile, docker-compose.yml)
+├── backend/    # Spring Boot REST API (Dockerfile, Jenkinsfile, Docker-compose.yml)
 └── frontend/   # Angular application
+```
 
-## Getting started
+## 🚀 Getting started
 
 ### Prerequisites
 
-- Java 17+ (match your `pom.xml`), Node.js 18+ and npm
-- <your database> running locally, or Docker
+- Java 17 and Maven, Node.js 18+ and npm
+- MySQL running locally, or Docker
 
 ### 1. Backend
 
 The JWT signing key is not stored in the repo, so set it as an environment variable:
 
-bash
+```bash
 export JWT_SECRET=$(openssl rand -base64 64 | tr -d '\n')
 cd backend
-./mvnw spring-boot:run
+mvn spring-boot:run
+```
 
-Configure your database in `backend/src/main/resources/application.properties` (URL, username, password). The API runs on `http://localhost:8080` by default.
+Configure the database in `backend/src/main/resources/application.properties` (URL, username, password). The API runs on `http://localhost:8080`.
 
 ### 2. Frontend
 
-bash
+```bash
 cd frontend
 npm install
-ng serve
+npx ng serve
+```
 
 Open `http://localhost:4200`.
 
 ### Run with Docker
-bash
+
+```bash
 cd backend
-export JWT_SECRET=$(openssl ra
-nd -base64 64 | tr -d '\n')
-docker compose up --build
+export JWT_SECRET=$(openssl rand -base64 64 | tr -d '\n')
+docker compose -f Docker-compose.yml up --build
+```
 
-## Roadmap / Future developments
+## 🔁 CI/CD
 
-### Frontend (Angular)
-- [ ] Responsive design for mobile and tablet
-- [ ] Charts for account balances and spending (Chart.js or ngx-charts)
-- [ ] Multi-language support (French / English) with `ngx-translate`
-- [ ] Dark mode
-- [ ] Form validation improvements and better error messages
-- [ ] Unit tests (Jasmine/Karma) and end-to-end tests (Cypress)
+- **GitHub Actions** (`.github/workflows/ci.yml`): on every push, builds the Spring Boot backend with Maven, builds its Docker image and builds the Angular front end.
+- **Jenkins** (`backend/Jenkinsfile`): builds the Docker image and starts the Docker Compose stack.
 
-### Backend (Spring Boot)
-- [ ] Refresh tokens and token revocation for JWT
-- [ ] Role and permission management (admin, advisor, client)
-- [ ] Transaction history with pagination and filtering
-- [ ] API documentation with Swagger / OpenAPI
+## 🗺️ Roadmap
+
+- [ ] Swagger / OpenAPI documentation
 - [ ] Unit and integration tests (JUnit, Mockito, Testcontainers)
-- [ ] Email notifications for transactions
-- [ ] Database migrations with Flyway
+- [ ] Refresh tokens and token revocation
+- [ ] Transaction history with pagination and filtering
+- [ ] Push the Docker image to a registry and deploy to the cloud
 
-### DevOps
-- [ ] Complete the Jenkins CI/CD pipeline (build, test, Docker image push)
-- [ ] Deploy to a cloud provider
+## 👩‍💻 Author
 
-
-## Author
-
-**Aydan** — Master's student in Computer Science (Cloud and Data Infrastructure Computing), Université Grenoble Alpes.
-[GitHub](https://github.com/AydaNas)
+**Ayda Nassir**, M2 Cloud Computing & Data Infrastructures, Ensimag – Université Grenoble Alpes · [GitHub](https://github.com/AydaNas) · [LinkedIn](https://www.linkedin.com/in/ayda-shafi/)
