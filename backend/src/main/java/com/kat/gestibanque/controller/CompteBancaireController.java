@@ -48,8 +48,8 @@ public class CompteBancaireController {
 		return compteBancaireService.getCompteBancaire(id);
 	}
 
-	@GetMapping("/{numero}")
-	public CompteBancaire getCompteByNumero(@PathVariable String numeroCompte) {
+	@GetMapping("/numero/{numero}")
+	public CompteBancaire getCompteByNumero(@PathVariable("numero") String numeroCompte) {
 		return compteBancaireService.chercher(numeroCompte);
 	}
 }
