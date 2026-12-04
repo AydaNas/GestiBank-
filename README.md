@@ -4,6 +4,25 @@
 
 Banking management web application with an **Angular** front end and a **Spring Boot** REST API secured with **JWT**, packaged with **Docker** and built through a **CI pipeline** (Jenkins + GitHub Actions).
 
+## 🚧 Project status: work in progress
+
+This project is still under construction. I'm building it step by step, so some parts are not finished yet.
+
+**Done**
+- Spring Boot REST API: entities, repositories, services and controllers for banks, bank accounts, news, services, contact and "about"
+- JWT authentication with roles (sign up and sign in), connected to the Angular login and register pages
+- Angular front office (home, login, register) and back-office dashboard layout
+- Dockerfile, Jenkinsfile and a GitHub Actions pipeline that builds the backend, its Docker image and the frontend
+
+**Still to do**
+- Back-office pages for banks, bank accounts and agents (list and add): currently placeholders
+- `/users` endpoint used by the account list page
+- CORS setup in Spring Security for authenticated calls from Angular
+- Public endpoints (news, services, about) open without login
+- Fix the Docker Compose stack (database port, passwords, JWT secret, app port)
+- Avoid using `sessionStorage` during server-side prerendering
+- Connect the public pages (news, services, contact) to the API
+
 ## ✨ Features
 
 - JWT authentication and role-based access control (Spring Security)
