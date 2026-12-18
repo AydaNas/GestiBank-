@@ -2,19 +2,19 @@
 
 ![CI](https://github.com/AydaNas/GestiBank-/actions/workflows/ci.yml/badge.svg)
 
-Banking management web application with an **Angular** front end and a **Spring Boot** REST API secured with **JWT**, packaged with **Docker** and built through a **CI pipeline** (Jenkins + GitHub Actions).
+Banking management web application with an Angular front end and a Spring Boot REST API secured with JWT, packaged with Docker and built through a CI pipeline (Jenkins + GitHub Actions).
 
-## 🚧 Project status: work in progress
+## Project status: work in progress
 
 This project is still under construction. I'm building it step by step, so some parts are not finished yet.
 
-**Done**
+Done:
 - Spring Boot REST API: entities, repositories, services and controllers for banks, bank accounts, news, services, contact and "about"
 - JWT authentication with roles (sign up and sign in), connected to the Angular login and register pages
 - Angular front office (home, login, register) and back-office dashboard layout
 - Dockerfile, Jenkinsfile and a GitHub Actions pipeline that builds the backend, its Docker image and the frontend
 
-**Still to do**
+Still to do:
 - Back-office pages for banks, bank accounts and agents (list and add): currently placeholders
 - `/users` endpoint used by the account list page
 - CORS setup in Spring Security for authenticated calls from Angular
@@ -23,14 +23,14 @@ This project is still under construction. I'm building it step by step, so some 
 - Avoid using `sessionStorage` during server-side prerendering
 - Connect the public pages (news, services, contact) to the API
 
-## ✨ Features
+## Features
 
 - JWT authentication and role-based access control (Spring Security)
 - Client area: registration, login, bank accounts
 - Back office for administrators
 - CRUD management of news, services, contact requests and bank information
 
-## 🛠️ Tech stack
+## Tech stack
 
 | Layer    | Technologies |
 |----------|--------------|
@@ -39,7 +39,7 @@ This project is still under construction. I'm building it step by step, so some 
 | Database | MySQL |
 | DevOps   | Docker, Docker Compose, Jenkins, GitHub Actions |
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 Angular SPA  ──HTTP + JWT──▶  Spring Boot REST API  ──JPA──▶  MySQL
@@ -53,7 +53,7 @@ GestiBank/
 └── frontend/   # Angular application
 ```
 
-## 🚀 Getting started
+## Getting started
 
 ### Prerequisites
 
@@ -90,12 +90,12 @@ export JWT_SECRET=$(openssl rand -base64 64 | tr -d '\n')
 docker compose -f Docker-compose.yml up --build
 ```
 
-## 🔁 CI/CD
+## CI/CD
 
-- **GitHub Actions** (`.github/workflows/ci.yml`): on every push, builds the Spring Boot backend with Maven, builds its Docker image and builds the Angular front end.
-- **Jenkins** (`backend/Jenkinsfile`): builds the Docker image and starts the Docker Compose stack.
+- GitHub Actions (`.github/workflows/ci.yml`): on every push, builds the Spring Boot backend with Maven, builds its Docker image and builds the Angular front end.
+- Jenkins (`backend/Jenkinsfile`): builds the Docker image and starts the Docker Compose stack.
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Swagger / OpenAPI documentation
 - [ ] Unit and integration tests (JUnit, Mockito, Testcontainers)
@@ -103,6 +103,6 @@ docker compose -f Docker-compose.yml up --build
 - [ ] Transaction history with pagination and filtering
 - [ ] Push the Docker image to a registry and deploy to the cloud
 
-## 👩‍💻 Author
+## Author
 
-**Ayda Nassir**, M2 Cloud Computing & Data Infrastructures, Ensimag – Université Grenoble Alpes · [GitHub](https://github.com/AydaNas) · [LinkedIn](https://www.linkedin.com/in/ayda-shafi/)
+Ayda Nassir, M2 Cloud Computing & Data Infrastructures, Ensimag – Université Grenoble Alpes, [GitHub](https://github.com/AydaNas), [LinkedIn](https://www.linkedin.com/in/ayda-shafi/)
